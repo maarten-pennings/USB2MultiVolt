@@ -27,16 +27,16 @@ I decided to use an USB adapter as source, and "buck or boost".
 - One option is to use a modern USB power delivery (PD) adapter
   and to use a "USB PD Protocol Sink Chip" like the 
   [CH224K](https://www.aliexpress.com/item/1005005284290184.html)
-  and ask the USB adapter for 12V. Then use a buck converter to 
-  go back to 5V.
+  and let it ask the USB adapter for 12V. Then use a buck converter to 
+  go down to 5V.
 
 - Another option is to go for a plain USB adapter (5V) and use a 
   [MT3608](https://www.aliexpress.com/item/1005008598209388.html) 
   boost converter to boost 5V to 12V.
   
-I picked the latter.
+I picked the latter: less demands on the USB adapter, less components (sink+buck vs boost).
 
-Both solutions give +5V and +12V, but no -5V. How to do that? Then I found the 
+Both solutions give +5V and +12V, but no -5V. How to do that? I found the 
 [isolated DC-DC voltage converters](https://www.mornsun-power.com/html/pdf/B0505S-1WR3.html).
 They are coded like "BxxyyS-1W3R" and then convert xxV input to yyV output.
 I was struck by the fact that there is a [B0505S-1W3R](https://www.aliexpress.com/item/1005006409123524.html).
@@ -49,7 +49,7 @@ If we tie the Vout+ to GND, the Vout- becomes -5V.
 
 The B0505 can not supply much current (max 200mA) but enough for the Colecovision.
 
-Total power consumption needed for the ColecoVision drawn for USB 
+Total power consumption needed for the ColecoVision drawn from the USB adapter
 is 1.72A as the table below shows.
 
   | Voltage |  Current | Current at 5V |
@@ -61,7 +61,8 @@ is 1.72A as the table below shows.
   
 A USB adapter rated 2.0A should be enough.
 
-By the way, the boost converter I plan to use is rated at 2A max.
+By the way, the [MT3608 boost converter](https://www.aliexpress.com/item/1005008598209388.html) 
+I plan to use is rated at 2A max.
 
 I tried it out on a breadboard, and the ColecoVision worked.
 
@@ -75,7 +76,7 @@ Furthermore, I did not add 1 but 2 boost converters, because other retro compute
 
 The [schematics](schematics.pdf) show all details, here [EasyEda sources](schematics-easyeda.json).
 
-The [layout (EasyEda)](pcb-easyeda.json) contains a USB micro input, but also a screw terminal input.
+The [layout (EasyEda)](pcb-easyeda.json) contains a USB input, but also a screw terminal input.
 The output is also a screw terminal. Clicking the images below gives 
 [top](pcb-top.pdf) and [bottom](pcb-bottom.pdf) pdf.
 
@@ -97,6 +98,6 @@ to the PCB pads.
 
 ![Assembled with solder pads](assembled.jpg)
 
-I trimmed the pots of the boost converters and "fixed" them with nail polish.
+I trimmed the pots of the boost converters to 9V and 12V respectively and "fixed" the position with nail polish.
 
 (end)
